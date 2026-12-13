@@ -10,7 +10,7 @@ The site is served by a Cloudflare Worker named `sophia-website-stg` (`wrangler.
 
 | Environment | Address / place | Branch | How it gets updated |
 |-------------|-----------------|--------|---------------------|
-| Local preview | `http://localhost:2222` | working copy | The assistant's launch entry `sophia-website` (a plain file server; config in `C:\GitHub\.claude\launch.json`, outside the repo) |
+| Local preview | `http://localhost:2222` | working copy | The assistant's launch entry `sophia-website` (a plain file server; settings in `.claude/launch.json` in this folder, kept out of git and off the site) |
 | Development | GitHub `ComputevoLimited/sophia_website`, branch `dev` (the default branch) | `dev` | Commits; **no deploy** |
 | Review site | `https://sophia-website-stg.computevo-limited.workers.dev` | `stg` | Push to `stg` |
 | Production | none yet | — | See "Going live" |

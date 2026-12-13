@@ -51,7 +51,7 @@ Read this every session. The map of everything else is [README.md](README.md).
 ## 6. Testing
 
 - Run everything: `node tests/run.js` (Node 18 or newer). Live site after a deploy: `node tests/smoke.js <address>`. What is and is not covered: [TESTING.md](TESTING.md).
-- Local preview: the assistant's launch entry `sophia-website` serves the folder on port 2222 (it lives outside the repo, in `C:\GitHub\.claude\launch.json`). It is a plain file server: **no security headers, and `POST /api/contact` answers 501**.
+- Local preview: the assistant's launch entry `sophia-website` serves the folder on port 2222 (settings in `.claude/launch.json` in this folder, kept out of git and off the site). It is a plain file server: **no security headers, and `POST /api/contact` answers 501**.
 - Never call real services from tests (email, forms).
 
 ## 7. Tool and platform gotchas
@@ -63,4 +63,5 @@ Read this every session. The map of everything else is [README.md](README.md).
 
 ## 8. Where to look
 
+- This project has its own folder: sessions open in `C:\GitHub\sophia_website`, not in the shared `C:\GitHub` workspace. Work that belongs to another project is done in that project's own session.
 - The map: [README.md](README.md). For a code task open [manual/code-map.md](manual/code-map.md) first and read only the section you need. Search (`grep -n`) before opening files.
