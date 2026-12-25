@@ -12,6 +12,7 @@ Map: [README.md](README.md). Full older detail: [RELEASES_ARCHIVE.md](RELEASES_A
 
 | Date | Commit | What changed |
 |------|--------|--------------|
+| 2026-12-25 | `c0482b9` | The site can now publish articles: the three newest under the logo, a section before Get Involved, a list page and a page for each article, with one picture. No visible change until the first article, except that the menu folds into its button on slightly wider screens. Pages are no longer kept by browsers, so corrections show at once. The article texts and the tool that makes the pages are not public. |
 | 2026-12-25 | `42b58b2` | Our Aim is now one paragraph directly under the big logo (the intro line, text and two buttons are gone, and so are its label and title). Principle of SOPHIA has a big title instead of the label and quote, with a tidier desktop layout. Objectives heading is "To achieve its aim, the Association..." with matching verbs. Larger header menu text. Footer year 2027. |
 | 2026-12-13 | `10b1064` | No visible change for visitors. The project now has its own folder: the local preview settings moved into it (git-ignored, not published), and the working rules say sessions open there. |
 | 2026-11-25 | `5c3f847` | No visible change for visitors. Project docs and tests added; `src/`, `docs/`, `tests/` and `CLAUDE.md` are now kept off the public site (the Worker source `src/worker.js` had been downloadable); GitHub also runs the tests on pull requests. |
