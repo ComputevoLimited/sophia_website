@@ -4,45 +4,45 @@ Back to [MANUAL.md](../MANUAL.md) and [README.md](../README.md).
 
 ## Why this file exists
 
-The project is small, but `css/styles.css` (about 15 KB, 690 lines) and `index.html` (about 12 KB) are still 4,000 tokens each. Open this map, then read **only the lines of the section you need** (`sed -n 'START,+60p' file`). Line numbers are approximate; the section comments in the CSS and the `id`s in the page are stable.
+The project is small, but `css/styles.css` (about 15 KB, 650 lines) and `index.html` (about 12 KB) are still 4,000 tokens each. Open this map, then read **only the lines of the section you need** (`sed -n 'START,+60p' file`). Line numbers are approximate; the section comments in the CSS and the `id`s in the page are stable.
 
 It is kept true by `tests/docs.test.js`: every function written like `name()` and every file path in back-ticks here must exist.
 
 ## Sections of each file
 
-### `index.html` (212 lines)
+### `index.html` (194 lines)
 
 | Line | Section | Notes |
 |------|---------|-------|
 | 1–19 | `<head>` | Title, description, tab icons, fonts link, stylesheet link with `?v=N` |
 | 21 | Header `#site-header` | Small logo (`.brand`), menu `.nav-links`, menu button `#nav-toggle` |
-| 40 | Hero `#top` | Instrument SVG (`.hero-art`), big logo `.hero-logo`, line, text, two buttons |
-| 83 | Our Aim `#about` | Lead paragraph; the full name is `.aim-name` |
-| 93 | Principle of SOPHIA `#principle` | `.principle-head` (label + quote) and `.principle-body` (two paragraphs) |
-| 106 | Objectives `#objectives` | Four numbered items `.objective-list` |
-| 133 | Get Involved `#get-involved` | Heading, paragraph, the form `#contact-form` (line 140) |
-| 192 | Footer | Eye `.footer-eye`, full name with `.initial` letters, `.footer-legal` |
-| 210 | Script tag | `js/main.js?v=N` |
+| 40 | Hero `#top` | Instrument SVG (`.hero-art`), big logo `.hero-logo`; holds Our Aim |
+| 70 | Our Aim `#about` | Inside the hero, under the logo (`.hero-aim`): one paragraph on the left, no visible label or title; the full name is `.aim-name` |
+| 76 | Principle of SOPHIA `#principle` | `.principle-head` (big title `.principle-title`) and `.principle-body` (two paragraphs) |
+| 88 | Objectives `#objectives` | Four numbered items `.objective-list` |
+| 115 | Get Involved `#get-involved` | Heading, paragraph, the form `#contact-form` (line 122) |
+| 174 | Footer | Eye `.footer-eye`, full name with `.initial` letters, `.footer-legal` |
+| 192 | Script tag | `js/main.js?v=N` |
 
-### `css/styles.css` (691 lines)
+### `css/styles.css` (657 lines)
 
 | Line | Section | Notes |
 |------|---------|-------|
 | 1 | Variables `:root` | Colours, fonts, widths (the design source of truth) |
 | 21–66 | Base | Reset, body, links, focus ring, container, skip link |
 | 68 | Header | `.brand` (hides until the hero logo has gone), `.site-header`, menu, button lines |
-| 140 | Buttons | `.btn`, `.btn-primary`, `.btn-outline` |
-| 173 | Hero | `.hero`, the instrument `.hero-art` and its turning rings |
-| 221 | Entrance and scroll reveal | `rise`, `fade-in`, `.js .reveal` |
-| 280 | Highlights | `.hl` (stripe behind a word), `.accent` (gold text on blue) |
-| 298 | Sections | `.section`, `.eyebrow` label, `.section-title`, `.split` |
-| 338 | About | `.lede`, `.aim-name` |
-| 358 | Principle | `.principle-split`, `.big-quote`, `.principle-body` |
-| 397 | Objectives | `.objective-list`, `.objective-number` |
-| 434 | Get Involved | `.get-involved`, `.cta`, `.cta-lede` |
-| 472 | Contact form | `.contact-form`, fields, errors, spam trap `.hp`, `.form-status` |
-| 577 | Footer | `.site-footer`, `.footer-name`, `.footer-eye`, `.initial`, `.footer-legal` |
-| 630 | Media queries | Tablet (960), menu fold (900), phone (720), reduced motion |
+| 140 | Buttons | `.btn`, `.btn-primary` |
+| 166 | Hero | `.hero`, the instrument `.hero-art` and its turning rings |
+| 214 | Entrance and scroll reveal | `rise`, `fade-in`, `.js .reveal` |
+| 254 | Our Aim in the hero | `.hero-aim` (spacing and the thin line above); then `.accent` (gold text on blue) |
+| 264 | Sections | `.section`, `.eyebrow` label, `.section-title`, `.split` |
+| 304 | Our Aim text | `.lede`, `.aim-name` |
+| 322 | Principle | `.principle-split`, `.principle-title`, `.principle-body`; its own desktop-only rules (961 px and wider) |
+| 365 | Objectives | `.objective-list`, `.objective-number` |
+| 402 | Get Involved | `.get-involved`, `.cta`, `.cta-lede` |
+| 440 | Contact form | `.contact-form`, fields, errors, spam trap `.hp`, `.form-status` |
+| 545 | Footer | `.site-footer`, `.footer-name`, `.footer-eye`, `.initial`, `.footer-legal` |
+| 598 | Media queries | Tablet (960), menu fold (900), phone (720), reduced motion |
 
 ### `js/main.js` (122 lines)
 

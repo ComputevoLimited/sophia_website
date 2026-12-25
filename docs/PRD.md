@@ -27,9 +27,9 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 | Feature | State |
 |---------|-------|
 | Header with menu and a small logo that appears after the big logo scrolls away | Live on the review site |
-| Hero: big logo, one-line message, short text, two buttons, slowly turning "observation instrument" behind | Live |
+| Hero: big logo with Our Aim under it, slowly turning "observation instrument" behind | Live |
 | Our Aim (starts with what SOPHIA stands for, full name highlighted) | Live |
-| Principle of SOPHIA (quote left, two paragraphs right) | Live |
+| Principle of SOPHIA (big title left, two paragraphs right) | Live |
 | Objectives (four numbered items) | Live |
 | Get Involved with a **contact form** | Form is live on the review site but **not connected to an inbox**: it says so when someone presses Send ([manual/contact-form.md](manual/contact-form.md)) |
 | Footer: small eye, full name with the letters S-O-P-H-I-A highlighted, Computevo line | Live |
@@ -39,7 +39,8 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 
 - No Greek version and no language switcher; no Greek-key decoration (removed on the owner's instruction).
 - No logo redesign by us: the real logo supplied by the owner is used as it is.
-- No sentence "Society for the Observation…" under the hero logo (it appears in Our Aim and the footer instead).
+- No separate tagline "Society for the Observation…" under the hero logo (the full name appears inside the Our Aim paragraph and in the footer).
+- No short intro text and buttons under the hero logo (replaced by Our Aim on the owner's instruction).
 - Not requested, so do **not** add without asking: member login, shop or payments, blog or news, search, analytics, cookie banners.
 
 ## Ideas for later (not decided)

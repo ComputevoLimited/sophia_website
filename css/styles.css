@@ -107,9 +107,9 @@ ol, ul { list-style: none; }
 .nav-links a {
   display: inline-block;
   padding: 8px 0;
-  font-size: 12.5px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--white);
   border-bottom: 1px solid transparent;
@@ -162,13 +162,6 @@ ol, ul { list-style: none; }
 }
 
 .btn-primary:hover { background: var(--blue); color: var(--gold); }
-
-.btn-outline {
-  border-color: rgba(9, 63, 109, 0.55);
-  color: var(--blue);
-}
-
-.btn-outline:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
 
 /* Hero */
 .hero {
@@ -229,7 +222,7 @@ ol, ul { list-style: none; }
 
 .hero-art { animation: fade-in 2.4s ease-out 0.2s both; }
 .hero-logo { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.hero-grid { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both; }
+.hero-aim { animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.45s both; }
 
 /* Scroll reveal (only when the script has marked the page as .js) */
 .js .reveal {
@@ -258,42 +251,15 @@ ol, ul { list-style: none; }
   height: auto;
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: start;
+/* Our Aim: one paragraph under the big logo, on the left */
+.hero-aim {
   margin-top: clamp(56px, 8vw, 104px);
   padding-top: 48px;
   border-top: 1px solid rgba(9, 63, 109, 0.24);
 }
 
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
-  font-weight: 400;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  color: var(--blue);
-}
-
-/* Highlighter mark behind a word (on light surfaces) and gold text (on blue) */
-.hl { background: linear-gradient(transparent 54%, var(--gold) 54%); }
+/* Gold text (on blue) */
 .accent { color: var(--gold); }
-
-.hero-body {
-  max-width: 56ch;
-  margin-bottom: 32px;
-  font-size: 18px;
-  line-height: 1.75;
-  color: var(--blue);
-}
-
-.hero-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
 
 /* Sections */
 .section { padding: clamp(72px, 10vw, 128px) 0; }
@@ -335,9 +301,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   top: calc(var(--header-h) + 40px);
 }
 
-/* About */
-.about { background: var(--white); }
-
+/* Our Aim text */
 .lede {
   max-width: 60ch;
   font-family: var(--font-serif);
@@ -361,22 +325,20 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   color: var(--white);
 }
 
-/* Quote on the left, the two paragraphs stacked on the right */
+/* Big title on the left, level with the first of the two paragraphs stacked on the right */
 .principle-split {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: clamp(32px, 6vw, 96px);
-  align-items: center;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 4.5vw, 64px);
+  align-items: start;
 }
 
-.big-quote {
-  max-width: 24ch;
+.principle-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.4vw, 3.6rem);
-  font-style: italic;
-  font-weight: 400;
-  line-height: 1.22;
-  letter-spacing: -0.01em;
+  font-size: clamp(2.5rem, 5.8vw, 4.8rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   color: var(--white);
   text-wrap: balance;
 }
@@ -392,6 +354,12 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   font-size: 18px;
   line-height: 1.75;
   color: var(--on-dark-muted);
+}
+
+/* Side by side only: capitals of the title level with the first line of text, slightly larger text */
+@media (min-width: 961px) {
+  .principle-title { margin-top: -0.1em; }
+  .principle-body p { font-size: 20px; line-height: 1.7; text-wrap: pretty; }
 }
 
 /* Objectives */
@@ -631,8 +599,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
 @media (max-width: 960px) {
   .split,
   .cta,
-  .principle-split,
-  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .principle-split { grid-template-columns: minmax(0, 1fr); }
 
   .principle-body {
     padding: 32px 0 0;
@@ -677,7 +644,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   .footer-legal { flex-direction: column; }
   .footer-legal .sep { display: none; }
   .objective-list li { padding: 28px 0; }
-  .hero-actions .btn { flex: 1 1 auto; text-align: center; }
   .hero-art { top: 0; right: -45%; width: 130vw; opacity: 0.7; }
 }
 

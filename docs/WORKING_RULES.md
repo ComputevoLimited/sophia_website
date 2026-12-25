@@ -38,7 +38,7 @@ Read this every session. The map of everything else is [README.md](README.md).
 - Show two logos on screen at the same time (the header logo hides while the big hero logo is visible).
 - Make `docs/`, `tests/`, `src/` or `CLAUDE.md` public (they are listed in `.assetsignore`; `tests/publish.test.js` checks).
 - Tell visitors a contact message was sent when it was not. Never send real messages from tests.
-- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the sentence under the hero logo, a white header, a second blue.
+- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the tagline, intro text and buttons under the hero logo (the Our Aim paragraph is there now, without its label and title), the large quote in the Principle section, a white header, a second blue.
 
 ## 5. Always do
 

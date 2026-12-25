@@ -21,8 +21,8 @@ Calm, serious and light: ghost-white pages, **one blue** for text and bands, cha
 
 ## Type
 
-- **Manrope** (sans) for body, menu, buttons and labels; **Source Serif 4** (serif, plus italic) for headings, the aim paragraph and the quote. Both from Google Fonts; weights are limited to what the font link requests (see `index.html`).
-- Body 17 px, large lead text up to 1.6 rem, the quote up to 3.6 rem.
+- **Manrope** (sans) for body, menu, buttons and labels; **Source Serif 4** (serif, upright only) for headings and the aim paragraph. Both from Google Fonts; weights are limited to what the font link requests (see `index.html`).
+- Body 17 px, header menu 16 px capitals (12.5 px was too small for the owner), large lead text up to 1.6 rem, the Principle title up to 4.8 rem.
 
 ## Decisions the owner made — do not undo
 
@@ -30,9 +30,9 @@ Calm, serious and light: ghost-white pages, **one blue** for text and bands, cha
 - **No neon green**, no terracotta/olive/teal palettes, nothing that "looks like a bank". Champagne gold, not the stronger logo gold.
 - **The real logo** is used as supplied (cut out, unchanged shape and colours). Light (reversed) versions exist only for dark backgrounds, with the owner's approval ([manual/branding-and-assets.md](manual/branding-and-assets.md)).
 - **Header:** a blue bar with white menu and a champagne line, because a white header blended into the page below. The small logo shows in it only after the big hero logo has scrolled away; **never two logos at once**.
-- **Hero:** the big logo, the line "Understanding what AI means for people and society", a short text, two buttons, and the original "observation instrument" behind (rings, ticks, a champagne dot). The head drawing, the gear dial, a radar sweep and a list of other options were tried and rejected. The sentence "Society for the Observation…" is **not** under the logo.
-- **Our Aim** starts "SOPHIA stands for …" with the full name semi-bold and marked with a champagne stripe.
-- **Principle of SOPHIA:** "Wisdom" is replaced by SOPHIA everywhere (menu, label, quote, paragraph). Quote and label on the left, the two paragraphs stacked on the right.
+- **Hero:** the big logo, then **Our Aim directly under it** (2026-12-25), and the original "observation instrument" behind (rings, ticks, a champagne dot). The head drawing, the gear dial, a radar sweep and a list of other options were tried and rejected. The line "Understanding what AI means for people and society", its short text and the buttons "Get Involved" and "Learn More" were removed. The full name is not a tagline of its own under the logo; it appears inside the Our Aim paragraph.
+- **Our Aim** is one paragraph on the left, under the logo. It starts "SOPHIA stands for …" with the full name semi-bold and marked with a champagne stripe. Its label "Our Aim" and title "Evidence-based understanding of AI's impact" were removed (2026-12-25).
+- **Principle of SOPHIA:** "Wisdom" is replaced by SOPHIA everywhere (menu, title, paragraph). The big title "The Principle of SOPHIA" (SOPHIA in gold) is on the left, its capitals level with the first line of the two paragraphs stacked on the right (20 px there on desktop, 18 px on tablet and phone). The small label and the large quote "SOPHIA is rooted in truth…" were removed (2026-12-25); the first paragraph says the same.
 - **Footer:** blue; small light eye beside the full name; the six letters that spell S-O-P-H-I-A in bold champagne; no wordmark logo; the Computevo line on the right.
 - **Labels and number squares** are champagne with a thin blue outline (so they read on white).
 - **Get Involved:** beige band; paragraph under the heading; the contact form in a white card.
