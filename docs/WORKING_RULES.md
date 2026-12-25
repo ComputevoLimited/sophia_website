@@ -13,7 +13,7 @@ Read this every session. The map of everything else is [README.md](README.md).
 - **Nothing is committed or pushed until the owner says so for that batch.** A push to `stg` publishes to a public address.
 - Steps, in this order:
   1. Work on `dev` only. Check `git branch --show-current` before every commit (a commit once landed on `stg` by mistake).
-  2. Run `node tests/run.js` and `npx --yes htmlhint "*.html"`. Both must pass.
+  2. Run `node tools/build-articles.js` (**without** `--drafts`), `node tests/run.js` and `npx --yes htmlhint "**/*.html"`. All must pass.
   3. Show the owner the change in the local preview first (section 3). Wait for approval.
   4. On "commit and push it": commit on `dev` (add the `Co-Authored-By` line the harness gives), then `git checkout stg`, `git merge --ff-only dev`, `git push origin dev stg`, `git checkout dev`.
   5. Wait for the GitHub Action "Deploy Staging" to finish: `gh run list --branch stg --limit 1` (about 30 seconds).
@@ -36,14 +36,16 @@ Read this every session. The map of everything else is [README.md](README.md).
 - Use inline styles, inline scripts or `on…=` handlers: the strict security policy blocks them (`tests/site.test.js` checks).
 - Add a colour. The page has **one blue**, ghost white, champagne gold and one beige band; nothing else without asking.
 - Show two logos on screen at the same time (the header logo hides while the big hero logo is visible).
-- Make `docs/`, `tests/`, `src/` or `CLAUDE.md` public (they are listed in `.assetsignore`; `tests/publish.test.js` checks).
+- Edit the pages in `articles/` by hand, or release a draft ([manual/articles.md](manual/articles.md)).
+- Make `docs/`, `tests/`, `src/`, `tools/`, `content/` or `CLAUDE.md` public (they are listed in `.assetsignore`; `tests/publish.test.js` checks).
 - Tell visitors a contact message was sent when it was not. Never send real messages from tests.
-- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the tagline, intro text and buttons under the hero logo (the Our Aim paragraph is there now, without its label and title), the large quote in the Principle section, a white header, a second blue.
+- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the tagline, intro text and buttons under the hero logo (the Our Aim paragraph is there now, without its label and title), the large quote in the Principle section, a white header, a second blue. No admin page or editor for articles ("for now", 2026-12-25).
 
 ## 5. Always do
 
 - After **any** change to `css/styles.css` or `js/main.js`, raise the `?v=` number in `index.html`. Cloudflare serves them with a one-year cache; without a new number visitors keep the old file.
-- A changed image gets a **new file name** (same reason).
+- After **any** change to `index.html` or to an article text, run `node tools/build-articles.js`: the article pages copy the header, footer and `?v=` numbers.
+- A changed image gets a **new file name** (same reason as `?v=`).
 - English only. Write **SOPHIA** in capitals. Keep the owner's wording; do not rephrase their text.
 - Keep text readable (contrast AA), keep content visible without JavaScript, respect "reduce motion", give every image an `alt`.
 - Keep the form message honest: "not connected" when the endpoint is missing ([manual/contact-form.md](manual/contact-form.md)).

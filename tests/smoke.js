@@ -3,11 +3,13 @@
  * Read-only check of a DEPLOYED site (it only asks for pages; it never sends data, never fills the form).
  *   node tests/smoke.js https://sophia-website-stg.computevo-limited.workers.dev
  * Checks: the public pages answer; the private addresses are "not found" (the docs, tests, source, config); the security
- * headers are present; the served stylesheet and script are identical to the ones in this project.
+ * headers are present; the served stylesheet, script and article pages are identical to the ones in this project; pages are
+ * never kept by the browser, styles are.
  * Not part of `node tests/run.js` (it needs the network and a deploy). Run it after every deploy.
  */
 const fs = require('fs');
 const path = require('path');
+const { madePages, madePictures } = require('../tools/build-articles.js');
 
 const base = (process.argv[2] || '').replace(/\/+$/, '');
 if (!/^https?:\/\//.test(base)) { console.log('Usage: node tests/smoke.js <site address>'); process.exit(2); }
@@ -28,9 +30,34 @@ const norm = function (s) { return s.replace(/\r\n/g, '\n'); };
   }
 
   // private addresses must NOT be served
-  for (const p of ['/docs/README.md', '/docs/WORKING_RULES.md', '/docs/manual/code-map.md', '/CLAUDE.md', '/tests/run.js', '/tests/smoke.js', '/src/worker.js', '/package.json', '/wrangler.jsonc', '/.assetsignore', '/.gitignore', '/.github/workflows/deploy-stg.yml']) {
+  for (const p of ['/docs/README.md', '/docs/WORKING_RULES.md', '/docs/manual/code-map.md', '/CLAUDE.md', '/tests/run.js', '/tests/smoke.js', '/src/worker.js', '/tools/build-articles.js', '/package.json', '/wrangler.jsonc', '/.assetsignore', '/.gitignore', '/.github/workflows/deploy-stg.yml']) {
     const r = await get(p); check(p + ' is not published (' + r.status + ')', r.status === 404, r.status);
   }
+
+  const texts = path.join(ROOT, 'content', 'articles');   // the texts of the articles, drafts too
+  for (const f of fs.existsSync(texts) ? fs.readdirSync(texts) : []) {
+    const r = await get('/content/articles/' + f); check('/content/articles/' + f + ' is not published (' + r.status + ')', r.status === 404, r.status);
+  }
+
+  // article pages
+  for (const rel of madePages()) {
+    const p = '/' + rel.replace(/index\.html$/, '');
+    const r = await get(p);
+    check(p + ' answers 200 and is identical to the project file', r.status === 200 && norm(await r.text()) === norm(fs.readFileSync(path.join(ROOT, rel), 'utf8')), r.status);
+    check(p + ' is never kept by the browser', /no-store/.test(r.headers.get('cache-control') || ''), r.headers.get('cache-control'));
+  }
+
+  for (const rel of madePictures()) {
+    const r = await get('/' + rel);
+    check('/' + rel + ' answers 200 and is identical to the project file', r.status === 200 && Buffer.from(await r.arrayBuffer()).equals(fs.readFileSync(path.join(ROOT, rel))), r.status);
+  }
+
+  // what browsers may keep
+  check('/ is never kept by the browser', /no-store/.test(home.headers.get('cache-control') || ''), home.headers.get('cache-control'));
+  const style = (await get('/css/styles.css')).headers.get('cache-control');
+  check('/css/styles.css is kept for a year', /max-age=31536000/.test(style || ''), style);
+  const missing = await get('/articles/no-such-article/');
+  check('a missing article is "not found" and that answer is never kept', missing.status === 404 && /no-store/.test(missing.headers.get('cache-control') || ''), missing.status);
 
   // security headers on the page
   ['content-security-policy', 'x-frame-options', 'x-content-type-options', 'strict-transport-security', 'referrer-policy', 'permissions-policy'].forEach(function (name) {

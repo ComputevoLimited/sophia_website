@@ -31,22 +31,24 @@ Calm, serious and light: ghost-white pages, **one blue** for text and bands, cha
 - **The real logo** is used as supplied (cut out, unchanged shape and colours). Light (reversed) versions exist only for dark backgrounds, with the owner's approval ([manual/branding-and-assets.md](manual/branding-and-assets.md)).
 - **Header:** a blue bar with white menu and a champagne line, because a white header blended into the page below. The small logo shows in it only after the big hero logo has scrolled away; **never two logos at once**.
 - **Hero:** the big logo, then **Our Aim directly under it** (2026-12-25), and the original "observation instrument" behind (rings, ticks, a champagne dot). The head drawing, the gear dial, a radar sweep and a list of other options were tried and rejected. The line "Understanding what AI means for people and society", its short text and the buttons "Get Involved" and "Learn More" were removed. The full name is not a tagline of its own under the logo; it appears inside the Our Aim paragraph.
+- **Articles** (2026-12-25): the three newest must be visible on opening the page **without scrolling or clicking**. They sit on the left, directly under the logo and as wide as it, before Our Aim: three columns on desktop and tablet, a short list on phone. **No box and no background**, so the turning instrument is never covered (a white panel to the right of the logo was tried and rejected because it hid the design); a soft white glow keeps the small letters clear of its lines. The fuller section (date, title, summary, small picture on the right; on phone the picture is above the text) sits between Objectives and Get Involved, white with a thin line on top.
 - **Our Aim** is one paragraph on the left, under the logo. It starts "SOPHIA stands for …" with the full name semi-bold and marked with a champagne stripe. Its label "Our Aim" and title "Evidence-based understanding of AI's impact" were removed (2026-12-25).
 - **Principle of SOPHIA:** "Wisdom" is replaced by SOPHIA everywhere (menu, title, paragraph). The big title "The Principle of SOPHIA" (SOPHIA in gold) is on the left, its capitals level with the first line of the two paragraphs stacked on the right (20 px there on desktop, 18 px on tablet and phone). The small label and the large quote "SOPHIA is rooted in truth…" were removed (2026-12-25); the first paragraph says the same.
 - **Footer:** blue; small light eye beside the full name; the six letters that spell S-O-P-H-I-A in bold champagne; no wordmark logo; the Computevo line on the right.
 - **Labels and number squares** are champagne with a thin blue outline (so they read on white).
+- **Article pages:** ghost white, a narrow column (720 px of text), serif title, text 18 px, the picture under the title at the full width of the text with a small caption, quotes with a champagne line, links underlined in champagne; the small logo always shows in the header.
 - **Get Involved:** beige band; paragraph under the heading; the contact form in a white card.
 - English only; no Greek decoration; the owner's wording is kept.
 
 ## Layout rules
 
-- Content width 1200 px; sections have generous space; below 960 px two-column layouts stack; below 900 px the menu folds into a button (blue panel, white links, champagne line); below 720 px the phone rules apply.
+- Content width 1200 px; sections have generous space; below 960 px two-column layouts stack; below 1000 px the menu folds into a button (blue panel, white links, champagne line); below 720 px the phone rules apply.
 - Fade-in on scroll and a hero entrance; `prefers-reduced-motion` switches all of it off.
 - Every interactive element has a visible focus ring (blue; champagne on blue).
 
 ## Before showing the owner
 
-1. Look at desktop (about 1440), tablet (about 820) and phone (375) widths; no sideways scrolling.
+1. Look at desktop (about 1440), tablet (about 820) and phone (375) widths; no sideways scrolling. The three newest articles fit the first screen also at 1366x625 and 375x553 (with titles of up to two lines).
 2. The console is free of errors (a failed test message to the local server is expected).
 3. Only the agreed colours; one blue; text readable; header and footer correct.
 4. Say what was and was not looked at.

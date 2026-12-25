@@ -4,7 +4,7 @@ Map: [README.md](README.md). Rules: [WORKING_RULES.md](WORKING_RULES.md).
 
 ## Product
 
-- **Name:** SOPHIA website. **One sentence:** a one-page public website that explains what the association SOPHIA is, what it believes and what it will do, and lets people contact it.
+- **Name:** SOPHIA website. **One sentence:** a public website, one main page plus articles, that explains what the association SOPHIA is, what it believes and what it will do, publishes its articles, and lets people contact it.
 - **Type / platform:** static informational website, works on phones, tablets and desktops. English only.
 - **Address:** review site `https://sophia-website-stg.computevo-limited.workers.dev`. Real domain: **not recorded — owner to confirm** (none bought yet).
 - **Owner:** the owner of this repository (GitHub organisation `ComputevoLimited`). Built and maintained by Computevo (the footer says "Powered & Designed by Computevo.io").
@@ -31,6 +31,7 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 | Our Aim (starts with what SOPHIA stands for, full name highlighted) | Live |
 | Principle of SOPHIA (big title left, two paragraphs right) | Live |
 | Objectives (four numbered items) | Live |
+| **Articles:** the three newest on the first screen without scrolling, a section between Objectives and Get Involved, a list page and a page for each article ([manual/articles.md](manual/articles.md)) | Built 2026-12-25; shows as soon as the first article is published |
 | Get Involved with a **contact form** | Form is live on the review site but **not connected to an inbox**: it says so when someone presses Send ([manual/contact-form.md](manual/contact-form.md)) |
 | Footer: small eye, full name with the letters S-O-P-H-I-A highlighted, Computevo line | Live |
 | Tab icon from the logo's eye, fade-in animations, reduced-motion support | Live |
@@ -41,7 +42,7 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 - No logo redesign by us: the real logo supplied by the owner is used as it is.
 - No separate tagline "Society for the Observation…" under the hero logo (the full name appears inside the Our Aim paragraph and in the footer).
 - No short intro text and buttons under the hero logo (replaced by Our Aim on the owner's instruction).
-- Not requested, so do **not** add without asking: member login, shop or payments, blog or news, search, analytics, cookie banners.
+- Not requested, so do **not** add without asking: member login, shop or payments, an admin page or editor for articles (the owner sends them in the chat, 2026-12-25), search, analytics, cookie banners.
 
 ## Ideas for later (not decided)
 
@@ -57,7 +58,7 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 
 ## Constraints
 
-- **Technical:** no build step; strict security policy (no inline code, only the site's own files plus Google Fonts); Cloudflare Workers hosting ([ARCHITECTURE.md](ARCHITECTURE.md)).
+- **Technical:** no framework; one small tool makes the article pages before a release; strict security policy (no inline code, only the site's own files plus Google Fonts); Cloudflare Workers hosting ([ARCHITECTURE.md](ARCHITECTURE.md)).
 - **Design:** one blue, ghost white, champagne gold; serious tone ([DESIGN.md](DESIGN.md)).
 - **Legal:** **not recorded — owner to confirm.** The owner has linked the association to Cyprus (an EU country), so EU data-protection rules probably apply once the form delivers messages containing names and emails.
 - **Calendar:** no launch date recorded — owner to confirm.
@@ -77,6 +78,7 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 6. Should the review link be hidden from search engines, or behind a password?
 7. Where is the original logo file kept (the repo holds only web-sized copies)?
 8. Who else may change the site, and who approves a go-live?
+9. Articles will come from a source with web addresses and authors: how are these shown? (The owner will handle this later, [manual/articles.md](manual/articles.md).)
 
 ## Definition of done
 

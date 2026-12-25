@@ -9,7 +9,7 @@ The site stores **nothing**:
 - No server database, no key-value store, no files written by the Worker.
 - No cookies, no `localStorage` or `sessionStorage` in the page or script.
 - The contact form sends a message **onward** (planned) and keeps no copy. Today it sends nothing at all ([manual/contact-form.md](manual/contact-form.md)).
-- All content is in `index.html`; there is nothing to back up except the git history on GitHub (organisation `ComputevoLimited`, repository `sophia_website`).
+- The page text is in `index.html`, the articles are text files in `content/articles/` ([manual/articles.md](manual/articles.md)); there is nothing to back up except the git history on GitHub (organisation `ComputevoLimited`, repository `sophia_website`).
 
 ## Personal data
 

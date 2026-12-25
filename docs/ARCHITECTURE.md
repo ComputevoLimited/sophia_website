@@ -13,7 +13,10 @@ Cloudflare Worker "sophia-website-stg"   (src/worker.js)
       |  2. adds security headers and the cache rule
       v
 Static files = the project folder minus .assetsignore:
-   index.html   css/styles.css   js/main.js   assets/*.png   favicon.ico
+   index.html   articles/   css/styles.css   js/main.js   assets/*.png   favicon.ico
+
+Before a release, on our computer:
+   content/articles/*.md  ->  tools/build-articles.js  ->  articles/  and parts of index.html
 
 Only other outside contact: Google Fonts (fonts.googleapis.com, fonts.gstatic.com)
 Planned, not built: POST /api/contact  ->  Worker  ->  inbox      (API.md)
@@ -21,7 +24,7 @@ Planned, not built: POST /api/contact  ->  Worker  ->  inbox      (API.md)
 
 ## 2. Pattern and why
 
-A one-page static site: no framework, no build step, no server code except a tiny Worker. **Why:** the site is small and mostly text; static files are fast, cheap and have almost nothing to attack. **Trade-offs:** no content editor (text is edited in `index.html`); no server logic until the contact endpoint is built.
+A static site: one main page plus article pages, no framework, no server code except a tiny Worker. One small tool turns article texts into pages; its results are committed, so the deploy itself builds nothing. **Why:** the site is small and mostly text; static files are fast, cheap and have almost nothing to attack. **Trade-offs:** no content editor (text is edited in `index.html` and `content/articles/`); no server logic until the contact endpoint is built.
 
 ## 3. Technology
 
@@ -39,6 +42,8 @@ A one-page static site: no framework, no build step, no server code except a tin
 | Part | Responsibility |
 |------|----------------|
 | `index.html` | All content and structure; names the asset versions |
+| `content/articles/*.md` | The texts of the articles (not published) |
+| `tools/build-articles.js` | Makes `articles/` and the article parts of `index.html`; checks every article first ([manual/articles.md](manual/articles.md)) |
 | `css/styles.css` | The whole look, one file, colours as variables at the top |
 | `js/main.js` | Menu toggle, fade-in on scroll, header-logo rule, contact-form check and send |
 | `src/worker.js` | Serves the files, adds security headers and the cache rule |
@@ -64,7 +69,8 @@ A one-page static site: no framework, no build step, no server code except a tin
 ## 7. Rules between the parts
 
 - The page may load only its own files plus the two Google font hosts (the security policy enforces this).
-- Nothing in `docs/`, `tests/`, `src/` or config may be published.
+- Nothing in `docs/`, `tests/`, `src/`, `tools/`, `content/` or config may be published.
+- The article pages take their head, header and footer from `index.html`: run the tool after changing it.
 - Every change to `css/styles.css` or `js/main.js` bumps its `?v=` number in `index.html`.
 
 ## 8. Key decisions
@@ -77,12 +83,13 @@ A one-page static site: no framework, no build step, no server code except a tin
 | Strict security policy: no inline styles or scripts | Blocks injected code | 2026-09-06 |
 | Language: English only | Owner's decision (Greek removed) | 2026-11-01 |
 | Contact form posts to our own Worker (`connect-src 'self'`), not to a third party | Visitor details stay with us | 2026-11-17 |
+| Articles are text files made into pages by our own small tool; no admin, no database | Owner sends articles in the chat; pages stay plain files, fast and safe | 2026-12-25 |
 | One blue, champagne gold, ghost white | Owner wanted a serious, minimal palette | 2026-11 |
 
 ## 9. Performance and limits
 
-- The page is about 12 KB of HTML, 15 KB of CSS, 5 KB of JavaScript; the largest image is the hero logo (about 126 KB).
-- HTML is never cached; other files are cached for a year ("immutable"), so a changed file needs a new `?v=N` or a new name.
+- The page is about 12 KB of HTML, 19 KB of CSS, 5 KB of JavaScript; the largest image is the hero logo (about 126 KB).
+- Pages, redirects and "not found" answers are never cached; styles, scripts and images are cached for a year ("immutable"), so a changed file needs a new `?v=N` or a new name.
 - Cloudflare plan limits and traffic expectations: **not recorded — owner to confirm**.
 
 ## 10. Failure scenarios
@@ -103,6 +110,7 @@ A one-page static site: no framework, no build step, no server code except a tin
 | Area | State |
 |------|-------|
 | Page content and design | Done and approved by the owner on the review site |
+| Articles | Built 2026-12-25; waiting for the first article |
 | Contact form | Front end done; **server side missing** (needs inbox + delivery choice) |
 | Production, domain | Not started |
 | Privacy notice | Not started |

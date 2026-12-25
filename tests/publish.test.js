@@ -3,8 +3,8 @@
  * Nothing private may be published. The site is served by a Cloudflare Worker that uploads the WHOLE project folder as
  * static files, minus what .assetsignore lists (wrangler.jsonc: assets.directory is "."). So anything not listed there is
  * public. This test reads .assetsignore and works out which project files would be served:
- *   - docs, tests, source, config, workflows and the root CLAUDE.md must be excluded;
- *   - the only things served are the page, the tab icon, css/, js/ and assets/ (an allow-list: a new file fails until we decide);
+ *   - docs, tests, source, tools, article texts, config, workflows and the root CLAUDE.md must be excluded;
+ *   - the only things served are the page, the article pages, the tab icon, css/, js/ and assets/ (an allow-list: a new file fails until we decide);
  *   - the Worker still runs first on every request (so the security headers always apply) and sends the headers.
  * It cannot see the live site: tests/smoke.js <address> does that after a deploy.
  */
@@ -28,20 +28,20 @@ function isIgnored(rel) {
 }
 
 // 1. the private things are excluded
-['docs/', 'tests/', 'src/', 'CLAUDE.md', '.github/', 'wrangler.jsonc', 'package.json', '.assetsignore', '.git/', 'node_modules/', '.dev.vars', '.env'].forEach(function (rule) {
+['docs/', 'tests/', 'src/', 'tools/', 'content/', 'CLAUDE.md', '.github/', 'wrangler.jsonc', 'package.json', '.assetsignore', '.git/', 'node_modules/', '.dev.vars', '.env'].forEach(function (rule) {
   t.check('.assetsignore lists ' + rule, rules.indexOf(rule) !== -1);
 });
-['docs/README.md', 'docs/manual/code-map.md', 'CLAUDE.md', 'src/worker.js', 'tests/run.js', '.github/workflows/deploy-stg.yml', 'wrangler.jsonc', 'package.json'].forEach(function (rel) {
+['docs/README.md', 'docs/manual/code-map.md', 'CLAUDE.md', 'src/worker.js', 'tests/run.js', 'tools/build-articles.js', 'content/articles/a.md', 'content/articles/photo.jpg', '.github/workflows/deploy-stg.yml', 'wrangler.jsonc', 'package.json'].forEach(function (rel) {
   t.check(rel + ' is not published', isIgnored(rel));
 });
 
 // 2. the public things are not excluded by mistake
-['index.html', 'favicon.ico', 'css/styles.css', 'js/main.js', 'assets/logo-mark.png'].forEach(function (rel) {
+['index.html', 'favicon.ico', 'css/styles.css', 'js/main.js', 'assets/logo-mark.png', 'articles/index.html', 'articles/a/index.html', 'articles/a/photo.jpg'].forEach(function (rel) {
   t.check(rel + ' is published', !isIgnored(rel));
 });
 
 // 3. allow-list: every file that WOULD be served is one we expect
-const SERVED = /^(index\.html|favicon\.ico|css\/[\w.-]+\.css|js\/[\w.-]+\.js|assets\/[\w.-]+\.(png|svg|ico|webp|jpg|jpeg))$/;
+const SERVED = /^(index\.html|articles\/([a-z0-9-]+\/)?index\.html|articles\/[a-z0-9-]+\/[a-z0-9-]+\.(jpg|jpeg|png)|favicon\.ico|css\/[\w.-]+\.css|js\/[\w.-]+\.js|assets\/[\w.-]+\.(png|svg|ico|webp|jpg|jpeg))$/;
 const SKIP = { '.git': 1, node_modules: 1 };
 const served = [];
 (function walk(dir) {

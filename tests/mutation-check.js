@@ -14,6 +14,12 @@ const abs = function (rel) { return path.join(ROOT, rel); };
 const MUTATIONS = [
   { what: 'docs/ made public (removed from .assetsignore)', test: 'publish.test.js', file: '.assetsignore', change: function (s) { return s.replace(/^docs\/\r?\n/m, ''); } },
   { what: 'a private source folder made public (src/ removed from .assetsignore)', test: 'publish.test.js', file: '.assetsignore', change: function (s) { return s.replace(/^src\/\r?\n/m, ''); } },
+  { what: 'the article texts made public (content/ removed from .assetsignore)', test: 'publish.test.js', file: '.assetsignore', change: function (s) { return s.replace(/^content\/\r?\n/m, ''); } },
+  { what: 'an old article page left behind', test: 'articles.test.js', create: 'articles/zz-mutation.tmp/index.html', content: 'old page\n' },
+  { what: 'a picture that no article uses, left in the public folder', test: 'articles.test.js', create: 'articles/zz-mutation/photo.jpg', content: 'x' },
+  { what: 'index.html changed by hand between the articles comments', test: 'articles.test.js', file: 'index.html', change: function (s) { return s.replace(/<!-- articles:section -->/, '$&\n<p>by hand</p>'); } },
+  { what: 'article text that is not escaped', test: 'articles.test.js', file: 'tools/build-articles.js', change: function (s) { return s.replace("replace(/</g, '&lt;')", "replace(/</g, '<')"); } },
+  { what: 'article pages kept in the browser for a year', test: 'articles.test.js', file: 'src/worker.js', change: function (s) { return s.replace('if (found && ', 'if (found || '); } },
   { what: 'the Worker no longer runs first (run_worker_first false)', test: 'publish.test.js', file: 'wrangler.jsonc', change: function (s) { return s.replace('"run_worker_first": true', '"run_worker_first": false'); } },
   { what: "an unsafe-inline policy in the Worker", test: 'publish.test.js', file: 'src/worker.js', change: function (s) { return s.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'"); } },
   { what: 'an inline style added to the page', test: 'site.test.js', file: 'index.html', change: function (s) { return s.replace('<main id="main">', '<main id="main" style="color:red">'); } },
@@ -31,9 +37,11 @@ const MUTATIONS = [
 
 const saved = {};
 const created = [];
+let made;
 function restore() {
   Object.keys(saved).forEach(function (rel) { fs.writeFileSync(abs(rel), saved[rel]); delete saved[rel]; });
   created.splice(0).forEach(function (rel) { if (fs.existsSync(abs(rel))) fs.unlinkSync(abs(rel)); });
+  if (made) { fs.rmSync(made, { recursive: true, force: true }); made = undefined; }   // only folders this check made itself
 }
 process.on('exit', restore);
 process.on('SIGINT', function () { restore(); process.exit(130); });
@@ -41,7 +49,11 @@ process.on('SIGINT', function () { restore(); process.exit(130); });
 let missed = 0;
 MUTATIONS.forEach(function (m) {
   try {
-    if (m.create) { fs.writeFileSync(abs(m.create), m.content); created.push(m.create); }
+    if (m.create) {
+      const dir = path.dirname(abs(m.create));
+      made = fs.mkdirSync(dir, { recursive: true });   // the first folder that had to be made, if any
+      fs.writeFileSync(abs(m.create), m.content); created.push(m.create);
+    }
     else {
       const original = fs.readFileSync(abs(m.file), 'utf8');
       const changed = m.change(original);

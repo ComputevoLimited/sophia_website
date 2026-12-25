@@ -11,6 +11,8 @@ package-lock.json
 src/
 docs/
 tests/
+tools/
+content/
 CLAUDE.md
 .dev.vars
 .env

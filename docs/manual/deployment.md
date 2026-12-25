@@ -39,8 +39,8 @@ node tests/smoke.js https://sophia-website-stg.computevo-limited.workers.dev
 
 ## Caching (the usual surprise)
 
-- `/` and `.html`: never cached.
-- Everything else: cached **one year, immutable**. So after any change to `css/styles.css` or `js/main.js` raise `?v=N` in `index.html`; a changed image needs a new file name.
+- Pages (the home page, the articles), redirects and "not found" answers: never cached.
+- Styles, scripts and images (by file ending, only when they exist): cached **one year, immutable**. So after any change to `css/styles.css` or `js/main.js` raise `?v=N` in `index.html` and run `node tools/build-articles.js`; a changed image needs a new file name.
 - The smoke check compares the live stylesheet and script with the project's, and the `?v=` numbers.
 
 ## Checks after a deploy

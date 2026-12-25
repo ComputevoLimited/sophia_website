@@ -14,11 +14,13 @@ function addSecurityHeaders(request, response) {
   const h = new Headers(response.headers);
   const path = new URL(request.url).pathname;
 
-  // Cache-Control: no-cache for HTML, long TTL for versioned assets
-  if (path === '/' || path.endsWith('.html')) {
-    h.set('Cache-Control', 'no-cache, no-store, must-revalidate');
-  } else {
+  // Cache-Control: a year only for styles, scripts and images that exist (their address changes when they change).
+  // Pages, redirects and "not found" answers are never kept, so a corrected article shows at once.
+  const found = response.status === 200 || response.status === 206 || response.status === 304;
+  if (found && /\.(css|js|png|jpe?g|webp|svg|ico)$/i.test(path)) {
     h.set('Cache-Control', 'public, max-age=31536000, immutable');
+  } else {
+    h.set('Cache-Control', 'no-cache, no-store, must-revalidate');
   }
 
   h.set('X-Frame-Options',             'SAMEORIGIN');
