@@ -39,7 +39,7 @@ Read this every session. The map of everything else is [README.md](README.md).
 - Edit the pages in `articles/` by hand, or release a draft ([manual/articles.md](manual/articles.md)).
 - Make `docs/`, `tests/`, `src/`, `tools/`, `content/` or `CLAUDE.md` public (they are listed in `.assetsignore`; `tests/publish.test.js` checks).
 - Tell visitors a contact message was sent when it was not. Never send real messages from tests.
-- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the tagline, intro text and buttons under the hero logo (the Our Aim paragraph is there now, without its label and title), the large quote in the Principle section, a white header, a second blue. No admin page or editor for articles ("for now", 2026-12-25).
+- Bring back what the owner removed: the Greek version and Greek-key decoration, the neon green, the head and dial hero animations, the tagline, intro text and buttons under the hero logo (the full name, the newest articles and the Our Aim paragraph are there now, Our Aim without its label, title and opening "SOPHIA stands for …"), the large quote in the Principle section, a white header, a second blue. No admin page or editor for articles ("for now", 2026-12-25).
 
 ## 5. Always do
 

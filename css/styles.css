@@ -251,6 +251,22 @@ ol, ul { list-style: none; }
   height: auto;
 }
 
+/* What SOPHIA stands for, directly under the logo: one line as wide as the logo, two lines on phones */
+.hero-name {
+  width: min(780px, 100%);
+  margin-top: 16px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 3.2vw, 1.74rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
+  text-shadow: 0 0 2px var(--white), 0 0 3px var(--white), 0 0 4px var(--white), 0 0 6px var(--white);
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.12s both;
+}
+
+/* Less space above the logo when there are articles, so the newest three are visible without scrolling */
+.hero:has(.latest) { padding-top: clamp(48px, 6vw, 74px); }
+
 /* Our Aim: one paragraph under the big logo, on the left */
 .hero-aim {
   margin-top: clamp(56px, 8vw, 104px);
@@ -311,8 +327,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   color: var(--blue);
 }
 
-/* The full name that SOPHIA stands for: semi-bold with a gold highlighter mark, kept across line breaks */
-.aim-name {
+/* The first words of Our Aim: semi-bold with a gold highlighter mark, kept across line breaks */
+.aim-mark {
   font-weight: 600;
   background: linear-gradient(transparent 54%, var(--gold) 54%);
   -webkit-box-decoration-break: clone;
@@ -505,6 +521,19 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
 }
 
 .article-rows p { max-width: 58ch; margin-top: 10px; font-size: 18px; line-height: 1.7; }
+
+/* Who wrote the articles and whose copyright it is */
+.article-note { max-width: 44ch; margin-top: 24px; font-size: 15px; line-height: 1.6; }
+.article-index .article-note { max-width: 72ch; margin: -16px 0 40px; }
+
+/* Date, source and author on one line; an article published somewhere else has a button that opens the original */
+.row-source { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-bottom: 6px; font-size: 14px; font-weight: 500; line-height: 1.5; }
+.article-rows .row-source time { margin-bottom: 0; }
+.article-rows li[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+.article-rows .read-full { margin-top: 20px; padding: 13px 20px; font-size: 15px; letter-spacing: 0.01em; text-transform: none; }
+
+/* The whole row opens the article, so the button must not move: moving would take the row away from under the pointer */
+.article-rows li:hover .read-full { transform: none; background: var(--blue); color: var(--gold); text-decoration: none; }
 
 /* The page with all articles, and the page of one article: a narrow column that is easy to read */
 .article-index .container { max-width: 1008px; }
@@ -825,8 +854,9 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 1px); }
   .hero-art { top: 0; right: -45%; width: 130vw; opacity: 0.7; }
 
   /* The newest articles must be visible without scrolling, on small phones too */
-  .hero:has(.latest) { padding-top: 36px; }
-  .latest { margin-top: 24px; }
+  .hero:has(.latest) { padding-top: 28px; }
+  .hero-name { margin-top: 10px; }
+  .latest { margin-top: 20px; }
   .latest ul { grid-auto-flow: row; gap: 0; margin-top: 12px; }
   .latest li { padding: 10px 0; }
 }

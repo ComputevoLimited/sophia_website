@@ -13,12 +13,12 @@ Back to [MANUAL.md](../MANUAL.md) and [README.md](../README.md). Where each part
 | Section (`id`) | Content | Notes |
 |----------------|---------|-------|
 | Header (`site-header`) | Small logo (after scrolling), menu: About, Principle of SOPHIA, Objectives, Articles (once there is one), Get Involved | Blue bar with a champagne line; on phones the menu folds into a button |
-| Hero (`top`) | Big logo, a thin line, then Our Aim | The turning instrument sits behind |
-| Latest articles (first screen) | The three newest: date and title, "See all" | On the left under the logo, no box (it must not cover the instrument). Made by the tool: [articles.md](articles.md) |
-| Our Aim (`about`) | One paragraph on the left that **starts "SOPHIA stands for …"** with the full name marked; no visible label or title (the name "Our Aim" is kept only for screen readers) | Sits inside the hero, under the logo; the menu link "About" jumps here. The marked name is `.aim-name` |
+| Hero (`top`) | Big logo, what SOPHIA stands for (`.hero-name`), the newest articles, a thin line, then Our Aim | The turning instrument sits behind |
+| Latest articles (first screen) | The three newest: date and title, "See all" | On the left under the logo and the full name, no box (it must not cover the instrument). Made by the tool: [articles.md](articles.md) |
+| Our Aim (`about`) | One paragraph on the left that starts "The aim of the Association is …", the first five words marked (`.aim-mark`); no visible label or title (the name "Our Aim" is kept only for screen readers) | Sits inside the hero, under the logo; the menu link "About" jumps here |
 | Principle of SOPHIA (`principle`) | Big title "The Principle of SOPHIA" (the word SOPHIA in gold), two paragraphs beside it | Blue band |
 | Objectives (`objectives`) | Title "To achieve its aim, the Association..." and four numbered objectives | The title column stays in view on wide screens |
-| Latest articles (`articles`) | The three newest with summaries, "All articles" | Made by the tool; not there while no article is published |
+| Latest articles (`articles`) | The three newest with summaries, "All articles"; those published somewhere else have the button "Read Full Article..." | Made by the tool; not there while no article is published. The button opens the original in a new tab. A small note under the title says the copyright belongs to others unless SOPHIA is named |
 | Get Involved (`get-involved`) | Label, heading "Join the conversation on AI and society", the paragraph "Researchers, educators, policymakers, and civil society partners are welcome to reach out…" **directly under the heading**, then the contact form | Beige band; form: [contact-form.md](contact-form.md) |
 | Footer | Small eye, the full name with S, O, P, H, I, A highlighted, "Powered & Designed by Computevo.io \| All rights reserved \| © 2027" | "Computevo.io" is plain text, not a link (not decided) |
 
@@ -28,7 +28,7 @@ Back to [MANUAL.md](../MANUAL.md) and [README.md](../README.md). Where each part
 - **Header logo:** shown only when the big hero logo is out of view (class `show-brand` on the header). On the first screen only the big logo shows. The article pages have no big logo, so the small one always shows there.
 - **Menu button:** toggles the class `open` on the header and the `aria-expanded` state; choosing a link closes it.
 - **Instrument:** an inline SVG in `.hero-art`, marked `aria-hidden`: ticked rings that turn very slowly (300 s, 220 s, 150 s per turn) and a champagne dot. On phones it is larger and a little fainter. It must stay quiet decoration; faster or busier versions were rejected.
-- **Highlights:** `.accent` colours a word gold on the blue band; `.aim-name` is semi-bold with a champagne stripe behind it, and the stripe follows the text across line breaks.
+- **Highlights:** `.accent` colours a word gold on the blue band; `.aim-mark` is semi-bold with a champagne stripe behind it, and the stripe follows the text across line breaks.
 - **Reduced motion:** all animation and transitions are switched off when the visitor asks for less motion.
 - **Anchors:** links jump under the header (`scroll-margin-top`), so a section's top is not hidden.
 

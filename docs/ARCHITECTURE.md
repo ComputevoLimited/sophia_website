@@ -84,6 +84,7 @@ A static site: one main page plus article pages, no framework, no server code ex
 | Language: English only | Owner's decision (Greek removed) | 2026-11-01 |
 | Contact form posts to our own Worker (`connect-src 'self'`), not to a third party | Visitor details stay with us | 2026-11-17 |
 | Articles are text files made into pages by our own small tool; no admin, no database | Owner sends articles in the chat; pages stay plain files, fast and safe | 2026-12-25 |
+| Articles of other publishers: title, source, our own short summary and a link; never their text or pictures | Owner's wish; the texts and pictures are not ours to copy | 2027-01-02 |
 | One blue, champagne gold, ghost white | Owner wanted a serious, minimal palette | 2026-11 |
 
 ## 9. Performance and limits
@@ -110,7 +111,7 @@ A static site: one main page plus article pages, no framework, no server code ex
 | Area | State |
 |------|-------|
 | Page content and design | Done and approved by the owner on the review site |
-| Articles | Built 2026-12-25; waiting for the first article |
+| Articles | Built 2026-12-25; first five added 2027-01-02, all links to other publishers |
 | Contact form | Front end done; **server side missing** (needs inbox + delivery choice) |
 | Production, domain | Not started |
 | Privacy notice | Not started |

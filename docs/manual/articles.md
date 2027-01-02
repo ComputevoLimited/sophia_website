@@ -4,7 +4,7 @@ Back to [MANUAL.md](../MANUAL.md) and [README.md](../README.md). Where the code 
 
 ## How it works
 
-The owner sends an article in the chat. The assistant saves its text as one file in `content/articles/` and runs a small tool, which makes the finished pages. There is no admin page, no editor and no database (owner's decision, 2026-12-25).
+The owner sends an article, or the address of one published somewhere else, in the chat. The assistant saves its text as one file in `content/articles/` and runs a small tool, which makes the finished pages. There is no admin page, no editor and no database (owner's decision, 2026-12-25).
 
 | Place on the site | What shows | Made in |
 |-------------------|------------|---------|
@@ -12,11 +12,54 @@ The owner sends an article in the chat. The assistant saves its text as one file
 | Section between Objectives and Get Involved | The three newest with summary and picture, "All articles" | `index.html`, `articles:section` |
 | Menu | "Articles" (goes to the section; on the article pages, to the list) | `index.html`, `articles:menu` |
 | `/articles/` | Every article with summary and picture, newest first | `articles/index.html` |
-| `/articles/<name>/` | One article: title, date, author if given, picture with caption, text | `articles/<name>/index.html` |
+| `/articles/<name>/` | One of **our own** articles: title, date, author if given, picture with caption, text | `articles/<name>/index.html` |
 
 With no published article, none of these show: no panel, no section, no menu link, no pages.
 
-## Publishing an article, step by step
+## Two kinds of article
+
+| | Our own text | Published somewhere else (since 2027-01-02) |
+|---|---|---|
+| The owner sends | The text | Only the web address |
+| Shows in the section and the list | Date, **SOPHIA**, title, summary, small picture | Date, source, author, title, a very short summary, the button **Read Full Article...** |
+| The button or title opens | Its page on our site | The original, in a new tab (a title on the first screen leads to the summary first) |
+| Page on our site | Yes | No |
+
+Both kinds stand in one list, newest first by the date of publication. Articles of the same day go by file name.
+
+## Adding an article published somewhere else
+
+1. Open the address in the browser and read it. Take the **title exactly as printed**, the date it was first published, the source and the authors from the page; never guess them. If the page shows no exact date, it is in the page's own data (`article:published_time`).
+2. Write the summary in our own words: one or two short sentences, only what the article says. **Never copy its text or its pictures**: they belong to the publisher. The tool refuses both.
+3. Look at the publisher's terms (table below; add a new publisher to it). If they do not allow a link to a single article, or the article needs a subscription, tell the owner before adding it.
+4. Save `content/articles/<name>.md` with nothing below the second line of dashes, then continue with step 3 of the next section.
+
+```
+---
+title: The title exactly as printed
+date: 2027-01-01
+link: https://www.example.org/the-article
+source: The name of the newspaper, magazine or site
+author: Ann Example and Bob Example (leave the line out if none)
+summary: One or two short sentences in our own words.
+---
+```
+
+Nothing tells us when an original moves or disappears: look at the links now and then.
+
+**The note beside the lists** (owner, 2027-01-02) says that articles were written and published by others, who keep the copyright, unless SOPHIA is named as the source. It is `NOTE` in `tools/build-articles.js` and shows as soon as one article comes from somewhere else. That is why our own articles are marked SOPHIA.
+
+**Copyright** (looked at 2027-01-02, not legal advice). We copy only the title; the summary is ours and the rest is a link. EU Directive 2019/790, Article 15, leaves links and very short extracts free; some headlines can be protected in the UK (NLA v Meltwater, 2011).
+
+| Publisher | Its terms about links |
+|---|---|
+| TechRadar (Future) | Fair links allowed, without suggesting it supports us; anything more needs a licence |
+| The Guardian | No rule about links found; its content only for personal, non-commercial use |
+| Computer Weekly (TechTarget) | No rule about links found; no copying without permission |
+| AI Magazine (BizClik) | Terms not found |
+| The Telegraph | **Links only to its homepage: do not add its articles** (the owner removed one, 2027-01-02) |
+
+## Publishing our own article, step by step
 
 1. Save the text as `content/articles/<name>.md`. The file name becomes the web address: short, only small letters, numbers and single hyphens. **Do not change it after publishing** (links to the article would break).
 2. Keep the owner's words exactly ([../WORKING_RULES.md](../WORKING_RULES.md) section 5). If the summary is missing, propose one and ask.
@@ -69,10 +112,9 @@ One picture per article, optional. Put the file in `content/articles/` and name 
 
 - **Never edit the pages in `articles/`** or the parts between the `articles:` comments by hand: the tool writes them again.
 - **After any change to `index.html`** (header, footer, a new `?v=`) run the tool: the article pages copy these parts. The test fails if this is forgotten.
-- The tool stops without changing anything when an article has a mistake (missing title, impossible date, bad link), or when `articles/` holds a page it did not make.
+- The tool stops without changing anything when an article has a mistake (missing title, impossible date, bad link, a link without its source), or when `articles/` holds a page it did not make.
 - The texts (`content/`) and the tool (`tools/`) are not published; only the made pages are.
 
 ## Not decided
 
-- **Source and authors** (owner, 2026-12-25: "will be handled later"): articles will be published from a source, with its web addresses and its authors. Today there is one `author` line for one text; how several authors and source links are entered and shown is still to be designed with the owner.
 - Links shared now use the review address and will change when the site gets its domain ([deployment.md](deployment.md)).

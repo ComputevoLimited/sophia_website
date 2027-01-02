@@ -4,6 +4,8 @@
  *   content/articles/<name>.md  ->  articles/<name>/index.html   (one page for each article, its picture copied beside it)
  *                                   articles/index.html          (the list of all articles)
  *                                   index.html                   (the parts between the "articles:" comments)
+ * An article with "link:" was published somewhere else: it gets no page here, only its title, source, summary and a button
+ * that opens the original.
  * The header, footer, fonts and versions of the article pages are copied from index.html, so they are written only once:
  * run this again after ANY change to index.html. With no published article, no page is made and the parts stay empty.
  * Articles marked "draft: yes" are left out. --drafts puts them in, for the local preview only: tests/articles.test.js
@@ -16,6 +18,8 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const MARK = '<!-- Made by tools/build-articles.js: do not edit by hand -->';
 const LATEST = 3;   // how many articles the home page shows
+// Shown beside the lists as soon as one article in them comes from somewhere else (owner, 2027-01-02)
+const NOTE = 'Unless SOPHIA is named as the source, these articles were written and published by others. Their copyright belongs to their authors and publishers.';
 const PICTURE_LIMIT = 600 * 1024;   // bytes: a bigger picture makes the page slow on phones
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -32,12 +36,14 @@ function parseArticle(name, source) {
   const article = { name: name, body: m[2].trim() };
   m[1].split('\n').forEach(function (line) {
     if (!line.trim()) return;
-    const field = line.match(/^(title|date|author|summary|draft|image|image-alt|caption):\s*(.*?)\s*$/);
+    const field = line.match(/^(title|date|author|summary|draft|image|image-alt|caption|link|source):\s*(.*?)\s*$/);
     if (!field) fail('unknown line at the top: "' + line + '"');
     article[field[1]] = field[2];
   });
   ['title', 'date', 'summary'].forEach(function (key) { if (!article[key]) fail('"' + key + ':" is missing'); });
-  if (!article.body) fail('there is no text');
+  if (article.link) checkLink(article, fail);
+  else if (article.source) fail('"source:" without "link:"');
+  else if (!article.body) fail('there is no text');
   const day = new Date(article.date + 'T00:00:00Z');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(article.date) || isNaN(day) || day.toISOString().slice(0, 10) !== article.date) fail('the date must be a real one, written like 2026-12-25');
   if (article.draft && !/^(yes|no)$/.test(article.draft)) fail('"draft:" must be yes or no');
@@ -49,6 +55,16 @@ function parseArticle(name, source) {
   article.dateText = day.getUTCDate() + ' ' + MONTHS[day.getUTCMonth()] + ' ' + day.getUTCFullYear();
   article.html = renderText(article.body, fail);
   return article;
+}
+
+// An article published somewhere else: the button opens the original, so nothing of it is copied here
+function checkLink(article, fail) {
+  let address;
+  try { address = new URL(article.link); } catch (e) { fail('the link "' + article.link + '" is not a web address'); }
+  if (address.protocol !== 'https:' || address.username || /[\s"<>]/.test(article.link)) fail('the link "' + article.link + '" must be a plain address that starts with https://');
+  if (!article.source) fail('"source:" is missing: the name of the newspaper, magazine or site that published it');
+  if (article.body) fail('an article with "link:" cannot have a text of its own: the button opens the original');
+  if (article.image) fail('an article with "link:" cannot have a picture: the pictures belong to those who published it');
 }
 
 // The size in pixels, read from the file itself, so the page keeps the right space while the picture loads
@@ -143,17 +159,28 @@ function renderText(body, fail) {
 // ---------------------------------------------------------------- pages
 
 const indent = function (html, spaces) { return html.split('\n').map(function (l) { return l ? ' '.repeat(spaces) + l : l; }).join('\n'); };
-const link = function (a) { return '<a href="/articles/' + a.name + '/">' + escapeHtml(a.title) + '</a>'; };
+const link = function (a) { return '<a href="' + (a.link ? '#article-' + a.name : '/articles/' + a.name + '/') + '">' + escapeHtml(a.title) + '</a>'; };
 const time = function (a) { return '<time datetime="' + a.date + '">' + a.dateText + '</time>'; };
 
 const image = function (a, alt, more) { return '<img src="/articles/' + a.name + '/' + a.image + '" width="' + a.picture.width + '" height="' + a.picture.height + '" alt="' + escapeHtml(alt) + '"' + more + '>'; };
+
+const note = function (list) { return list.some(function (a) { return a.link; }) ? '<p class="article-note">' + NOTE + '</p>' : ''; };
+
+// The button of an article published somewhere else. Its hidden label says which article, and that a new tab opens
+const readButton = function (a) {
+  return '<a class="btn btn-primary read-full" href="' + escapeHtml(a.link) + '" target="_blank" rel="noopener" aria-label="Read Full Article... ' + escapeHtml(a.title) + ' (' + escapeHtml(a.source) + ', opens in a new tab)">Read Full Article...</a>';
+};
 
 // Rows with date, title, summary and picture: the home page section and the list page. "tag" is the heading level that fits
 // the page. The picture has an empty alt here: the title beside it already says what the link is.
 function renderRows(list, tag, rowClass) {
   return '<ul class="article-rows">\n' + list.map(function (a) {
     const classes = [rowClass, a.picture ? 'with-picture' : ''].filter(Boolean).join(' ');
-    return '  <li' + (classes ? ' class="' + classes + '"' : '') + '>\n    <div>\n      ' + time(a) + '\n      <' + tag + '>' + link(a) + '</' + tag + '>\n      <p>' + escapeHtml(a.summary) + '</p>\n    </div>\n' +
+    if (a.link) {
+      return '  <li' + (classes ? ' class="' + classes + '"' : '') + ' id="article-' + a.name + '">\n    <div class="row-source">' + time(a) + '<span>' + escapeHtml(a.source) + '</span>' + (a.author ? '<span>' + escapeHtml(a.author) + '</span>' : '') + '</div>\n' +
+        '    <' + tag + '>' + escapeHtml(a.title) + '</' + tag + '>\n    <p>' + escapeHtml(a.summary) + '</p>\n    ' + readButton(a) + '\n  </li>';
+    }
+    return '  <li' + (classes ? ' class="' + classes + '"' : '') + '>\n    <div>\n      <div class="row-source">' + time(a) + '<span>SOPHIA</span></div>\n      <' + tag + '>' + link(a) + '</' + tag + '>\n      <p>' + escapeHtml(a.summary) + '</p>\n    </div>\n' +
       (a.picture ? '    ' + image(a, '', ' loading="lazy"') + '\n' : '') + '  </li>';
   }).join('\n') + '\n</ul>';
 }
@@ -166,7 +193,7 @@ function homeParts(list) {
     menu: '<li><a href="#articles">Articles</a></li>',
     latest: '<aside class="latest" aria-labelledby="latest-title">\n  <div class="latest-head">\n    <h2 class="eyebrow" id="latest-title">Latest articles</h2>\n    <a href="/articles/" aria-label="See all articles">See all</a>\n  </div>\n  <ul>\n' +
       newest.map(function (a) { return '    <li>' + time(a) + link(a) + '</li>'; }).join('\n') + '\n  </ul>\n</aside>',
-    section: '<section class="section articles" id="articles">\n  <div class="container split">\n    <div class="split-head sticky reveal">\n      <h2 class="section-title">Latest articles</h2>\n      <a class="more" href="/articles/">All articles</a>\n    </div>\n' +
+    section: '<section class="section articles" id="articles">\n  <div class="container split">\n    <div class="split-head sticky reveal">\n      <h2 class="section-title">Latest articles</h2>\n      <a class="more" href="/articles/">All articles</a>\n' + (note(list) ? '      ' + note(list) + '\n' : '') + '    </div>\n' +
       indent(renderRows(newest, 'h3', 'reveal'), 4) + '\n  </div>\n</section>',
   };
 }
@@ -203,20 +230,20 @@ function renderPage(home, title, description, main) {
 function renderArticle(home, a) {
   const figure = !a.picture ? '' : '    <figure class="article-picture">\n      ' + image(a, a['image-alt'], '') + '\n' + (a.captionHtml ? '      <figcaption>' + a.captionHtml + '</figcaption>\n' : '') + '    </figure>\n';
   return renderPage(home, a.title, a.summary,
-    '<article class="section article">\n  <div class="container">\n    <a class="more back" href="/articles/">All articles</a>\n    <h1>' + escapeHtml(a.title) + '</h1>\n    <p class="article-meta">' + time(a) +
+    '<article class="section article">\n  <div class="container">\n    <a class="more back" href="/articles/">All articles</a>\n    <h1>' + escapeHtml(a.title) + '</h1>\n    <p class="article-meta">' + time(a) + '<span>SOPHIA</span>' +
     (a.author ? '<span class="article-author">' + escapeHtml(a.author) + '</span>' : '') + '</p>\n' + figure + '    <div class="article-body">\n' + indent(a.html, 6) + '\n    </div>\n    <a class="more back" href="/articles/">All articles</a>\n  </div>\n</article>');
 }
 
 function renderList(home, list) {
-  return renderPage(home, 'Articles', 'Articles by SOPHIA on the impacts of Artificial Intelligence on society and individuals.',
-    '<section class="section article-index">\n  <div class="container">\n    <h1>Articles</h1>\n' + indent(renderRows(list, 'h2'), 4) + '\n  </div>\n</section>');
+  return renderPage(home, 'Articles', 'Articles on the impacts of Artificial Intelligence on society and individuals, chosen by SOPHIA.',
+    '<section class="section article-index">\n  <div class="container">\n    <h1>Articles</h1>\n' + (note(list) ? '    ' + note(list) + '\n' : '') + indent(renderRows(list, 'h2'), 4) + '\n  </div>\n</section>');
 }
 
 // Every file the tool makes: { 'index.html': text, 'articles/index.html': text, ... }
 function buildAll(home, list) {
   const files = { 'index.html': fillHome(home, list) };
   if (list.length) files['articles/index.html'] = renderList(files['index.html'], list);
-  list.forEach(function (a) { files['articles/' + a.name + '/index.html'] = renderArticle(files['index.html'], a); });
+  list.forEach(function (a) { if (!a.link) files['articles/' + a.name + '/index.html'] = renderArticle(files['index.html'], a); });
   return files;
 }
 
@@ -276,7 +303,7 @@ function main() {
     fs.writeFileSync(path.join(ROOT, rel), files[rel].replace(/\n/g, eol));
   });
   Object.keys(pictures).forEach(function (rel) { fs.copyFileSync(path.join(ROOT, pictures[rel]), path.join(ROOT, rel)); });
-  list.forEach(function (a) { console.log((a.draft ? 'DRAFT    ' : 'article  ') + a.date + '  /articles/' + a.name + '/'); });
+  list.forEach(function (a) { console.log((a.draft ? 'DRAFT    ' : 'article  ') + a.date + '  ' + (a.link || '/articles/' + a.name + '/')); });
   console.log(list.length + ' article(s)' + (list.some(function (a) { return a.draft; }) ? ' — drafts included: for the local preview only, run again without --drafts before a release' : ''));
 }
 

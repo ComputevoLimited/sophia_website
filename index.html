@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
-  <link rel="stylesheet" href="css/styles.css?v=67">
+  <link rel="stylesheet" href="css/styles.css?v=74">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
           <li><a href="#principle">Principle of SOPHIA</a></li>
           <li><a href="#objectives">Objectives</a></li>
           <!-- articles:menu -->
+          <li><a href="#articles">Articles</a></li>
           <!-- /articles:menu -->
           <li><a href="#get-involved">Get Involved</a></li>
         </ul>
@@ -69,10 +70,22 @@
         <h1 class="hero-title">
           <img class="hero-logo" src="assets/logo-mark.png" width="1280" height="357" alt="SOPHIA">
         </h1>
+        <p class="hero-name">Society for the Observation of Public and Human Impacts of AI</p>
         <!-- articles:latest -->
+        <aside class="latest" aria-labelledby="latest-title">
+          <div class="latest-head">
+            <h2 class="eyebrow" id="latest-title">Latest articles</h2>
+            <a href="/articles/" aria-label="See all articles">See all</a>
+          </div>
+          <ul>
+            <li><time datetime="2027-01-01">1 January 2027</time><a href="#article-ai-terms-explained">How to speak AI: ‘meat proxy’, ‘agentic’ and 38 more terms for surviving our new reality</a></li>
+            <li><time datetime="2027-01-01">1 January 2027</time><a href="#article-china-ai-law">China proposes law to curb runaway AI models, raising hope of US safety pact</a></li>
+            <li><time datetime="2026-12-31">31 December 2026</time><a href="#article-smart-glasses-facial-paralysis">Researchers have found a way to actually make AI smart glasses useful: helping to fix facial paralysis</a></li>
+          </ul>
+        </aside>
         <!-- /articles:latest -->
         <section class="hero-aim" id="about" aria-label="Our Aim">
-          <p class="lede">SOPHIA stands for <strong class="aim-name">Society for the Observation of Public and Human Impacts of AI</strong>. The aim of the Association is to monitor, assess, and promote understanding of the impacts of Artificial Intelligence (AI) on society and individuals. In pursuing this aim, the Association seeks to raise awareness of the risks and impacts associated with AI and to disseminate reliable, evidence-based information that enables individuals and society to make informed decisions regarding its use.</p>
+          <p class="lede"><strong class="aim-mark">The aim of the Association</strong> is to monitor, assess, and promote understanding of the impacts of Artificial Intelligence (AI) on society and individuals. In pursuing this aim, the Association seeks to raise awareness of the risks and impacts associated with AI and to disseminate reliable, evidence-based information that enables individuals and society to make informed decisions regarding its use.</p>
         </section>
       </div>
     </section>
@@ -117,6 +130,35 @@
     </section>
 
     <!-- articles:section -->
+    <section class="section articles" id="articles">
+      <div class="container split">
+        <div class="split-head sticky reveal">
+          <h2 class="section-title">Latest articles</h2>
+          <a class="more" href="/articles/">All articles</a>
+          <p class="article-note">Unless SOPHIA is named as the source, these articles were written and published by others. Their copyright belongs to their authors and publishers.</p>
+        </div>
+        <ul class="article-rows">
+          <li class="reveal" id="article-ai-terms-explained">
+            <div class="row-source"><time datetime="2027-01-01">1 January 2027</time><span>The Guardian</span><span>Kari Paul</span></div>
+            <h3>How to speak AI: ‘meat proxy’, ‘agentic’ and 38 more terms for surviving our new reality</h3>
+            <p>A light-hearted glossary that explains in plain words the AI jargon now reaching the public, from AI agents to artificial general intelligence.</p>
+            <a class="btn btn-primary read-full" href="https://www.theguardian.com/technology/ng-interactive/2027/jan/01/ai-terms-definition" target="_blank" rel="noopener" aria-label="Read Full Article... How to speak AI: ‘meat proxy’, ‘agentic’ and 38 more terms for surviving our new reality (The Guardian, opens in a new tab)">Read Full Article...</a>
+          </li>
+          <li class="reveal" id="article-china-ai-law">
+            <div class="row-source"><time datetime="2027-01-01">1 January 2027</time><span>The Guardian</span><span>Robert Booth and Rebecca Bailey</span></div>
+            <h3>China proposes law to curb runaway AI models, raising hope of US safety pact</h3>
+            <p>A draft law in China would let the state shut down dangerous AI systems, but it would not require independent safety tests.</p>
+            <a class="btn btn-primary read-full" href="https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact" target="_blank" rel="noopener" aria-label="Read Full Article... China proposes law to curb runaway AI models, raising hope of US safety pact (The Guardian, opens in a new tab)">Read Full Article...</a>
+          </li>
+          <li class="reveal" id="article-smart-glasses-facial-paralysis">
+            <div class="row-source"><time datetime="2026-12-31">31 December 2026</time><span>TechRadar</span><span>David Nield</span></div>
+            <h3>Researchers have found a way to actually make AI smart glasses useful: helping to fix facial paralysis</h3>
+            <p>Researchers in the US and the Netherlands have built prototype glasses that use sound and AI, not cameras, to assess facial paralysis.</p>
+            <a class="btn btn-primary read-full" href="https://www.techradar.com/science/researchers-have-found-a-way-to-actually-make-ai-smart-glasses-useful-helping-to-fix-facial-paralysis" target="_blank" rel="noopener" aria-label="Read Full Article... Researchers have found a way to actually make AI smart glasses useful: helping to fix facial paralysis (TechRadar, opens in a new tab)">Read Full Article...</a>
+          </li>
+        </ul>
+      </div>
+    </section>
     <!-- /articles:section -->
 
     <section class="section get-involved" id="get-involved">

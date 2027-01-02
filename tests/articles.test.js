@@ -3,6 +3,7 @@
  * The articles, checked without a browser:
  *   - text becomes safe HTML (an article can never bring its own code), and a mistake in an article is reported, not published;
  *   - newest first, three on the home page, no trace of articles when there is none;
+ *   - an article published somewhere else shows its source and a button to the original, and gets no page or copied text here;
  *   - every made page follows the page rules (nothing inline, one h1, addresses that work from any folder);
  *   - the pages on disk are exactly what the tool makes now WITHOUT drafts: a draft, an old page, a page edited by hand or
  *     an index.html changed without running the tool again fails here, so it cannot be released;
@@ -47,6 +48,15 @@ t.check('"draft: maybe" is refused', throws(function () { make('a', { draft: 'ma
 ['Photo.jpg', 'my photo.jpg', 'photo.gif', 'photo.svg', '../photo.jpg'].forEach(function (image) { t.check('the picture name "' + image + '" is refused', throws(function () { make('a', { image: image, 'image-alt': 'x' }); }, /picture must be a/)); });
 t.check('a picture without a description is refused', throws(function () { make('a', { image: 'a.jpg' }); }, /image-alt:" is missing/));
 t.check('a caption without a picture is refused', throws(function () { make('a', { caption: 'x' }); }, /without "image:"/));
+const away = { link: 'https://example.org/story?a=1&b=2', source: 'The "Daily" News', author: 'Ann and Bob' };
+const makeAway = function (name, over, body) { return make(name, Object.assign({}, away, over), body === undefined ? '' : body); };
+['http://example.org/x', 'javascript:alert(1)', 'example.org/x', '/articles/a/', 'https://user@example.org/', 'https://example.org/"onclick="x', 'https://example.org/a b'].forEach(function (address) {
+  t.check('the link to an original "' + address + '" is refused', throws(function () { makeAway('a', { link: address }); }, /is not a web address|must be a plain address/));
+});
+t.check('a link without the name of the source is refused', throws(function () { makeAway('a', { source: null }); }, /"source:" is missing/));
+t.check('a source without a link is refused', throws(function () { make('a', { source: 'The News' }); }, /without "link:"/));
+t.check('a linked article with a copied text is refused', throws(function () { makeAway('a', {}, 'Copied text.'); }, /cannot have a text of its own/));
+t.check('a linked article with a picture is refused', throws(function () { makeAway('a', { image: 'a.jpg', 'image-alt': 'x' }); }, /cannot have a picture/));
 const jpg = function (extra) { return Buffer.concat([Buffer.from([0xFF, 0xD8]), extra || Buffer.alloc(0), Buffer.from([0xFF, 0xC0, 0, 17, 8, 0x03, 0x84, 0x06, 0x40, 3, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1, 0xFF, 0xD9])]); };
 t.check('the size of a JPG is read from the file', JSON.stringify(tool.readPicture(jpg(), fail)) === '{"width":1600,"height":900}');
 t.check('the size of a PNG is read from the file', tool.readPicture(fs.readFileSync(path.join(h.ROOT, 'assets', 'logo-mark.png')), fail).width === 1280);
@@ -77,6 +87,22 @@ t.check('the menu has the Articles link', filled.indexOf('<li><a href="#articles
 t.check('building twice changes nothing', tool.fillHome(filled, five) === filled);
 const empty = tool.buildAll(filled, []);
 t.check('without articles there is no page, no panel, no section and no menu link', Object.keys(empty).join() === 'index.html' && !/class="latest"|id="articles"|#articles/.test(empty['index.html']), Object.keys(empty));
+
+// an article published somewhere else, next to one of our own
+const mixed = tool.sortArticles([makeAway('away', { date: '2026-12-26', title: 'Far "away"' }), make('own', {})]);
+const both = tool.buildAll(home, mixed);
+const row = (both['index.html'].match(/<li class="reveal" id="article-away">[\s\S]*?<\/li>/) || [''])[0];
+t.check('a linked article gets no page of its own, the others do', Object.keys(both).join() === 'index.html,articles/index.html,articles/own/index.html', Object.keys(both));
+t.check('it shows the date, the source and the author', row.indexOf('26 December 2026</time><span>The &quot;Daily&quot; News</span><span>Ann and Bob</span>') !== -1, row);
+t.check('it shows the title and the summary', row.indexOf('<h3>Far &quot;away&quot;</h3>') !== -1 && row.indexOf('<p>A summary.</p>') !== -1, row);
+const button = (row.match(/<a [^>]*>[^<]*<\/a>/g) || []).join();
+t.check('its only link is the button to the original, in a new tab', /^<a class="btn btn-primary read-full" href="https:\/\/example\.org\/story\?a=1&amp;b=2" target="_blank" rel="noopener" aria-label="Read Full Article\.\.\. Far &quot;away&quot; \(The &quot;Daily&quot; News, opens in a new tab\)">Read Full Article\.\.\.<\/a>$/.test(button), button);
+t.check('its title on the first screen leads to its summary', both['index.html'].indexOf('<a href="#article-away">Far &quot;away&quot;</a>') !== -1);
+const notes = function (html) { return (html.match(/<p class="article-note">Unless SOPHIA is named as the source, [^<]*copyright belongs to their authors and publishers\.<\/p>/g) || []).length; };
+t.check('the note about the copyright of others is on the home page and on the list, once', notes(both['index.html']) === 1 && notes(both['articles/index.html']) === 1);
+t.check('our own articles are marked SOPHIA, those of others are not', /<\/time><span>SOPHIA<\/span><\/div>\s*<h3><a href="\/articles\/own\/"/.test(both['index.html']) && /<\/time><span>SOPHIA<\/span>/.test(both['articles/own/index.html']) && row.indexOf('<span>SOPHIA</span>') === -1);
+t.check('without articles of others there is no such note', notes(filled) === 0 && notes(made['articles/index.html']) === 0);
+t.check('the list page has the same button', both['articles/index.html'].indexOf(button) !== -1 && button !== '');
 
 // 4. the made pages follow the page rules
 Object.keys(made).filter(function (rel) { return rel !== 'index.html'; }).forEach(function (rel) {

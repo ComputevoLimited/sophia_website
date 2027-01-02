@@ -10,24 +10,24 @@ It is kept true by `tests/docs.test.js`: every function written like `name()` an
 
 ## Sections of each file
 
-### `index.html` (201 lines without articles; about 45 more with three)
+### `index.html` (243 lines with three articles on it, 202 with none)
 
 | Line | Section | Notes |
 |------|---------|-------|
 | 1–19 | `<head>` | Title, description, tab icons, fonts link, stylesheet link with `?v=N` |
 | 21 | Header `#site-header` | Small logo (`.brand`), menu `.nav-links`, menu button `#nav-toggle` |
 | 29 | Comments `articles:menu` | The Articles menu link; written by the tool |
-| 42 | Hero `#top` | Instrument SVG (`.hero-art`), big logo `.hero-logo`, latest articles, Our Aim |
-| 72 | Comments `articles:latest` | The latest articles `.latest`; written by the tool |
-| 74 | Our Aim `#about` | Inside the hero, under the logo (`.hero-aim`): one paragraph on the left, no visible label or title; the full name is `.aim-name` |
-| 80 | Principle of SOPHIA `#principle` | `.principle-head` (big title `.principle-title`) and `.principle-body` (two paragraphs) |
-| 92 | Objectives `#objectives` | Four numbered items `.objective-list` |
-| 119 | Comments `articles:section` | The section `#articles`; written by the tool |
-| 122 | Get Involved `#get-involved` | Heading, paragraph, the form `#contact-form` (line 129) |
-| 181 | Footer | Eye `.footer-eye`, full name with `.initial` letters, `.footer-legal` |
-| 199 | Script tag | `js/main.js?v=N` |
+| 43 | Hero `#top` | Instrument SVG (`.hero-art`), big logo `.hero-logo`, the full name `.hero-name`, latest articles, Our Aim |
+| 74 | Comments `articles:latest` | The latest articles `.latest`; written by the tool |
+| 87 | Our Aim `#about` | Inside the hero, under the logo (`.hero-aim`): one paragraph on the left, no visible label or title; its first words are `.aim-mark` |
+| 93 | Principle of SOPHIA `#principle` | `.principle-head` (big title `.principle-title`) and `.principle-body` (two paragraphs) |
+| 105 | Objectives `#objectives` | Four numbered items `.objective-list` |
+| 132 | Comments `articles:section` | The section `#articles`; written by the tool |
+| 164 | Get Involved `#get-involved` | Heading, paragraph, the form `#contact-form` (line 171) |
+| 223 | Footer | Eye `.footer-eye`, full name with `.initial` letters, `.footer-legal` |
+| 241 | Script tag | `js/main.js?v=N` |
 
-### `css/styles.css` (841 lines)
+### `css/styles.css` (871 lines)
 
 | Line | Section | Notes |
 |------|---------|-------|
@@ -37,18 +37,20 @@ It is kept true by `tests/docs.test.js`: every function written like `name()` an
 | 140 | Buttons | `.btn`, `.btn-primary` |
 | 166 | Hero | `.hero`, the instrument `.hero-art` and its turning rings |
 | 214 | Entrance and scroll reveal | `rise`, `fade-in`, `.js .reveal` |
-| 254 | Our Aim in the hero | `.hero-aim` (spacing and the thin line above); then `.accent` (gold text on blue) |
-| 264 | Sections | `.section`, `.eyebrow` label, `.section-title`, `.split` |
-| 304 | Our Aim text | `.lede`, `.aim-name` |
-| 322 | Principle | `.principle-split`, `.principle-title`, `.principle-body`; its own desktop-only rules (961 px and wider) |
-| 365 | Objectives | `.objective-list`, `.objective-number` |
-| 402 | Latest articles under the logo | `.latest`; `.more` links |
-| 474 | Articles section and list | `.articles`, `.article-rows` |
-| 509 | Article pages | `.article-index`, `.article`, `.article-picture`, `.article-meta`, `.article-body` |
-| 577 | Get Involved | `.get-involved`, `.cta`, `.cta-lede` |
-| 615 | Contact form | `.contact-form`, fields, errors, spam trap `.hp`, `.form-status` |
-| 720 | Footer | `.site-footer`, `.footer-name`, `.footer-eye`, `.initial`, `.footer-legal` |
-| 773 | Media queries | Tablet (960), menu fold (1000), phone (720), reduced motion |
+| 254 | Full name under the logo | `.hero-name`; less space above the logo when there are articles |
+| 270 | Our Aim in the hero | `.hero-aim` (spacing and the thin line above); then `.accent` (gold text on blue) |
+| 280 | Sections | `.section`, `.eyebrow` label, `.section-title`, `.split` |
+| 320 | Our Aim text | `.lede`, `.aim-mark` |
+| 338 | Principle | `.principle-split`, `.principle-title`, `.principle-body`; its own desktop-only rules (961 px and wider) |
+| 381 | Objectives | `.objective-list`, `.objective-number` |
+| 418 | Latest articles under the logo | `.latest`; `.more` links |
+| 490 | Articles section and list | `.articles`, `.article-rows` |
+| 525 | Note and article published somewhere else | `.article-note` (whose copyright), `.row-source` (date, source, author), the button `.read-full` |
+| 538 | Article pages | `.article-index`, `.article`, `.article-picture`, `.article-meta`, `.article-body` |
+| 606 | Get Involved | `.get-involved`, `.cta`, `.cta-lede` |
+| 644 | Contact form | `.contact-form`, fields, errors, spam trap `.hp`, `.form-status` |
+| 749 | Footer | `.site-footer`, `.footer-name`, `.footer-eye`, `.initial`, `.footer-legal` |
+| 802 | Media queries | Tablet (960), menu fold (1000), phone (720), reduced motion |
 
 ### `js/main.js` (122 lines)
 
@@ -65,14 +67,14 @@ It is kept true by `tests/docs.test.js`: every function written like `name()` an
 | 6 | The Worker | Asks the static files for the request, then adds headers |
 | 13 | Headers and cache | `addSecurityHeaders()` sets the cache rule and every security header, including the content security policy |
 
-### `tools/build-articles.js` (286 lines)
+### `tools/build-articles.js` (313 lines)
 
 | Line | Section | Main functions |
 |------|---------|----------------|
-| 25 | Reading an article | `parseArticle()` checks one text file; `readPicture()` checks its picture; `loadArticles()` reads all, newest first |
-| 88 | Text to HTML | `renderInline()` bold, italic, links; `renderText()` headings, lists, quotes, paragraphs |
-| 143 | Pages | `homeParts()` and `fillHome()` for `index.html`; `renderPage()` copies head, header and footer; `renderArticle()`, `renderList()`; `buildAll()` returns every file |
-| 223 | On disk | `madePages()` and `madePictures()` list what was made; `picturesOf()` says which picture goes where; `main()` writes, and removes old ones |
+| 29 | Reading an article | `parseArticle()` checks one text file; `checkLink()` the address and source of an article published somewhere else; `readPicture()` checks its picture; `loadArticles()` reads all, newest first |
+| 104 | Text to HTML | `renderInline()` bold, italic, links; `renderText()` headings, lists, quotes, paragraphs |
+| 159 | Pages | `readButton()` the button to an original; `renderRows()` the rows of the section and the list; `homeParts()` and `fillHome()` for `index.html`; `renderPage()` copies head, header and footer; `renderArticle()`, `renderList()`; `buildAll()` returns every file |
+| 250 | On disk | `madePages()` and `madePictures()` list what was made; `picturesOf()` says which picture goes where; `main()` writes, and removes old ones |
 
 ### Config
 

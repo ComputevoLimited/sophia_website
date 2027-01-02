@@ -27,11 +27,11 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 | Feature | State |
 |---------|-------|
 | Header with menu and a small logo that appears after the big logo scrolls away | Live on the review site |
-| Hero: big logo with Our Aim under it, slowly turning "observation instrument" behind | Live |
-| Our Aim (starts with what SOPHIA stands for, full name highlighted) | Live |
+| Hero: big logo with the full name, the newest articles and Our Aim under it, slowly turning "observation instrument" behind | Live |
+| Our Aim (one paragraph, its first words highlighted) | Live |
 | Principle of SOPHIA (big title left, two paragraphs right) | Live |
 | Objectives (four numbered items) | Live |
-| **Articles:** the three newest on the first screen without scrolling, a section between Objectives and Get Involved, a list page and a page for each article ([manual/articles.md](manual/articles.md)) | Built 2026-12-25; shows as soon as the first article is published |
+| **Articles:** the three newest on the first screen without scrolling, a section between Objectives and Get Involved, a list page, a page for each of our own articles, and a button to the original for articles published somewhere else ([manual/articles.md](manual/articles.md)) | Built 2026-12-25; first five articles, all from other publishers, added 2027-01-02 |
 | Get Involved with a **contact form** | Form is live on the review site but **not connected to an inbox**: it says so when someone presses Send ([manual/contact-form.md](manual/contact-form.md)) |
 | Footer: small eye, full name with the letters S-O-P-H-I-A highlighted, Computevo line | Live |
 | Tab icon from the logo's eye, fade-in animations, reduced-motion support | Live |
@@ -40,7 +40,6 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 
 - No Greek version and no language switcher; no Greek-key decoration (removed on the owner's instruction).
 - No logo redesign by us: the real logo supplied by the owner is used as it is.
-- No separate tagline "Society for the Observation…" under the hero logo (the full name appears inside the Our Aim paragraph and in the footer).
 - No short intro text and buttons under the hero logo (replaced by Our Aim on the owner's instruction).
 - Not requested, so do **not** add without asking: member login, shop or payments, an admin page or editor for articles (the owner sends them in the chat, 2026-12-25), search, analytics, cookie banners.
 
@@ -78,7 +77,6 @@ People need a clear, serious place that says what SOPHIA is for: to monitor, ass
 6. Should the review link be hidden from search engines, or behind a password?
 7. Where is the original logo file kept (the repo holds only web-sized copies)?
 8. Who else may change the site, and who approves a go-live?
-9. Articles will come from a source with web addresses and authors: how are these shown? (The owner will handle this later, [manual/articles.md](manual/articles.md).)
 
 ## Definition of done
 

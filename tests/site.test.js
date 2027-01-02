@@ -2,6 +2,7 @@
 /*
  * The page rules we have agreed, checked on the real files (no browser needed):
  *   - the strict security policy: no inline styles, no inline scripts, nothing loaded from other sites except the two font hosts;
+ *     the only outside links are the buttons of the published articles;
  *   - every local file the page names exists; the page's links point at real sections; images have alt text;
  *   - one blue only: the stylesheet uses just the agreed colours (a new colour fails until the owner agrees);
  *   - the contact form: labels match fields, every required field has its error line, it posts to /api/contact;
@@ -12,6 +13,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const h = require('./lite-harness');
+const { loadArticles } = require('../tools/build-articles.js');
 
 const t = h.checker('site');
 const ROOT = h.ROOT;
@@ -25,10 +27,16 @@ t.check('no inline style="" attributes', !/\sstyle\s*=/i.test(html));
 t.check('no <style> blocks', !/<style[\s>]/i.test(html));
 t.check('no inline <script> code (every script has a src)', (html.match(/<script\b[^>]*>/gi) || []).every(function (s) { return /\ssrc=/.test(s); }));
 t.check('no inline event handlers (onclick=...)', !/\son[a-z]+\s*=/i.test(html));
-(html.match(/(?:href|src)="(https?:[^"]+)"/g) || []).forEach(function (m) {
+const originals = loadArticles(false).filter(function (a) { return a.link; }).map(function (a) { return '<a class="btn btn-primary read-full" href="' + a.link.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener"'; });
+const ours = originals.reduce(function (s, a) { return s.split(a).join('<a'); }, html);   // the page without the links to the original articles
+(ours.match(/(?:href|src)="(https?:[^"]+)"/g) || []).forEach(function (m) {
   const url = m.replace(/^(?:href|src)="/, '').replace(/"$/, '');
-  t.check('outside address is only a font host: ' + url.slice(0, 50), /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url) || /^https:\/\/fonts\./.test(url), url);
+  t.check('outside address is a font host or the original of a published article: ' + url.slice(0, 50), /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(url) || /^https:\/\/fonts\./.test(url), url);
 });
+
+t.check('what SOPHIA stands for is directly under the logo', /<\/h1>\s*<p class="hero-name">Society for the Observation of Public and Human Impacts of AI<\/p>/.test(html));
+
+t.check('Our Aim starts with the aim; the full name is not repeated there', /id="about"[^>]*>\s*<p class="lede"><strong class="aim-mark">The aim of the Association<\/strong> is to monitor, /.test(html));
 
 // 2. local files and links
 (html.match(/(?:href|src)="([^"#:]+)"/g) || []).forEach(function (m) {
